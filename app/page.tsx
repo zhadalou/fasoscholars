@@ -48,7 +48,7 @@ export default function LightEliteHomePage() {
     { name: "ZOUBA Hadalou" },
     { name: "DIBLONI Sami Othniel" },
     { name: "DIANDA Abdoul Fataph" },
-    { name: "SEDOGO Mouhaz Faouzou" },
+    { name: "SEDOGO Mouhaz Fahouzou" },
   ];
 
   return (
@@ -220,7 +220,7 @@ export default function LightEliteHomePage() {
           </div>
         </div>
       </section>
-      
+
       {/* --- FOOTER ÉPURÉ --- */}
       <footer className="relative z-10 py-10 text-center border-t border-slate-200 bg-white">
         <p className="text-xs font-bold text-slate-400 uppercase tracking-[0.2em]">
