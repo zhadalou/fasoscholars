@@ -8,14 +8,14 @@ import { logoutAction } from "@/actions/logout.action";
 import { cn } from "@/lib/utils";
 
 const MENU_ITEMS = [
-   { label: 'Dashboard', href: '/admin/dashboard', icon: LayoutGrid },
-   { label: 'Etudiants', href: '/admin/students', icon: Users },
-   { label: 'Documents', href: '/admin/documents', icon: FileText },
+   //{ label: 'Dashboard', href: '/admin/dashboard', icon: LayoutGrid },
+  // { label: 'Etudiants', href: '/admin/students', icon: Users },
+   { label: 'Ressources', href: '/admin/ressource', icon: FileText },
    // { label: 'Activités', href: '/admin/activity', icon: Bell }, // Removed
    // { label: 'Propositions', href: '/admin/proposals', icon: Archive }, // Removed proposals menu item
    // { label: 'Paramètres', href: '/admin/settings', icon: Settings }, // Hidden for now
-   { label: 'Universités', href: '/admin/universities', icon: Globe },
-   { label: 'Ajouter Université', href: '/admin/universities/new', icon: Globe },
+  // { label: 'Universités', href: '/admin/universities', icon: Globe },
+  // { label: 'Ajouter Université', href: '/admin/universities/new', icon: Globe },
 ];
 
 export function AdminSidebar({ user }: { user: any }) {

@@ -1,17 +1,15 @@
-import { PrismaClient } from '@prisma/client'
+import { PrismaClient, ApplicationStatus, Role } from '@prisma/client';
+import { Pool } from 'pg';
+import { PrismaPg } from '@prisma/adapter-pg';
 
-import { ApplicationStatus } from '@prisma/client'
-
-enum Role {
-  ADMIN = 'ADMIN',
-  STUDENT = 'STUDENT',
-  // Add other roles if needed, matching your Prisma schema
-}
-
-const prisma = new PrismaClient()
+// Initialisation de l'adaptateur pour Prisma 7
+const connectionString = process.env.DIRECT_URL;
+const pool = new Pool({ connectionString });
+const adapter = new PrismaPg(pool);
+const prisma = new PrismaClient({ adapter });
 
 async function main() {
-  console.log('Start seeding...')
+  console.log('Start seeding...');
 
   // 1. Créer des Universités
   const uni1 = await prisma.university.create({
@@ -23,7 +21,7 @@ async function main() {
       programs: 'Licence Chinois, Master Traduction, Cours de langue (1 an)',
       imageUrl: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
     },
-  })
+  });
 
   const uni2 = await prisma.university.create({
     data: {
@@ -34,7 +32,7 @@ async function main() {
       programs: 'Médecine (MBBS), Génie Civil, Informatique',
       imageUrl: 'https://images.unsplash.com/photo-1541339907198-e08756defeec?auto=format&fit=crop&w=800&q=80',
     },
-  })
+  });
 
   // 2. Créer un Admin
   const admin = await prisma.user.upsert({
@@ -42,11 +40,11 @@ async function main() {
     update: {},
     create: {
       email: 'admin@agence.com',
-      password: 'securepassword', // En vrai, il faudrait le hasher (bcrypt)
+      password: 'securepassword',
       fullName: 'Admin Principal',
       role: Role.ADMIN,
     },
-  })
+  });
 
   // 3. Créer un Étudiant
   const student = await prisma.user.upsert({
@@ -59,20 +57,20 @@ async function main() {
       phone: '+226 70 00 00 00',
       role: Role.STUDENT,
     },
-  })
+  });
 
-  // 4. Créer un Dossier de candidature pour l'étudiant
+  // 4. Créer un Dossier de candidature
   const app = await prisma.application.create({
     data: {
       userId: student.id,
       universityId: uni1.id,
       desiredProgram: 'Cours de langue (1 an)',
-      status: ApplicationStatus.JW202_RECEIVED, // Avancé pour voir la barre de progression
+      status: ApplicationStatus.JW202_RECEIVED,
       progress: 60,
     },
-  })
+  });
 
-  // 5. DATA GENERATION FOR DASHBOARD DEMO
+  // 5. Génération de données pour le dashboard
   console.log("Generating extra data for dashboard...");
   
   const statuses = [
@@ -96,7 +94,6 @@ async function main() {
         }
      });
 
-     // Create application
      await prisma.application.create({
         data: {
            userId: s.id,
@@ -108,16 +105,15 @@ async function main() {
      });
   }
 
-  console.log({ uni1, uni2, admin, student, app })
-  console.log('Seeding finished.')
+  console.log('Seeding finished.');
 }
 
 main()
   .then(async () => {
-    await prisma.$disconnect()
+    await prisma.$disconnect();
   })
   .catch(async (e) => {
-    console.error(e)
-    await prisma.$disconnect()
-    process.exit(1)
-  })
+    console.error(e);
+    await prisma.$disconnect();
+    process.exit(1);
+  });

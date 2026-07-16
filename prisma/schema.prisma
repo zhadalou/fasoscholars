@@ -1,13 +1,11 @@
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL") // <--- Obligatoire
 }
 
 generator client {
   provider = "prisma-client-js"
-  // Dans Prisma 7, évite d'ajouter des previewFeatures sauf si nécessaire
 }
-        
+
 
 // Enums pour les statuts et rôles
 enum Role {
@@ -127,4 +125,17 @@ model Payment {
   reference String?       // ID de transaction Orange/Moov
   
   createdAt DateTime      @default(now())
+}
+
+
+
+
+// Catalogue de ressources publiques (Bourses, guides, etc.)
+model Resource {
+  id          String   @id @default(cuid())
+  title       String
+  category    String   // Ex: "Bourses", "Guides", "Formulaires"
+  fileUrl     String   // Lien vers le PDF
+  description String?
+  createdAt   DateTime @default(now())
 }

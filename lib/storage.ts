@@ -1,9 +1,10 @@
 import { S3Client, PutObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
-const S3_BUCKET = process.env.S3_BUCKET || "agence-uploads";
-const S3_REGION = process.env.S3_REGION || "us-east-1";
-const S3_ENDPOINT = process.env.S3_ENDPOINT || "http://localhost:4566"; // LocalStack default
+const S3_BUCKET = process.env.S3_BUCKET || "fasoscholar";
+const S3_REGION = process.env.S3_REGION || "eu-west-2";
+const S3_ENDPOINT = process.env.S3_ENDPOINT ||  "https://quzddapnescsnrcbicet.storage.supabase.co/storage/v1/s3"; 
+
 
 // Initialize S3 Client
 // For LocalStack, we need to force path style and set the endpoint
@@ -11,8 +12,8 @@ export const s3Client = new S3Client({
   region: S3_REGION,
   endpoint: S3_ENDPOINT,
   credentials: {
-    accessKeyId: process.env.AWS_ACCESS_KEY_ID || "test", // LocalStack default
-    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY || "test", // LocalStack default
+    accessKeyId: process.env.AWS_ACCESS_KEY_ID || "17c3ee49b530a0c9591f9c35f4f5d66e", // LocalStack default
+    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY || "7e79ed0d877b16a42934a23aa2f332acfa84e3e8fddd51b6571bafa6b01e2c65", // LocalStack default
   },
   forcePathStyle: true, // Needed for LocalStack
 });
