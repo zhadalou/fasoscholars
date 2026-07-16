@@ -26,9 +26,9 @@ export async function loginAction(prevState: any, formData: FormData) {
 
     // 4. Redirection selon rôle
     if (user.role === 'ADMIN') {
-      redirect('/admin/dashboard')
+      redirect('/admin/ressource')
     } else {
-      redirect('/student/dashboard')
+      redirect('/student/')
     }
 
   } catch (error) {

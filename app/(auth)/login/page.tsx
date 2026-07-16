@@ -24,21 +24,11 @@ export default function LoginPage() {
          <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-indigo-600 rounded-full mix-blend-multiply filter blur-[100px] opacity-20 animate-blob animation-delay-2000"></div>
          
          <div className="relative z-10 text-white max-w-lg">
-            <h2 className="text-5xl font-bold mb-6 tracking-tight">Le futur s'écrit maintenant.</h2>
+            <h2 className="text-5xl font-bold mb-6 tracking-tight">FASO Scholars.</h2>
             <p className="text-xl text-slate-400 leading-relaxed">
-              Rejoignez les centaines d'étudiants qui ont déjà transformé leur vie grâce à notre accompagnement expert vers la Chine.
+              Votre boussole vers l'excellence académique.
             </p>
             
-            <div className="mt-12 flex gap-4">
-               <div className="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10">
-                  <div className="text-2xl font-bold">100%</div>
-                  <div className="text-xs text-slate-400">Digitalisé</div>
-               </div>
-               <div className="p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10">
-                  <div className="text-2xl font-bold">24/7</div>
-                  <div className="text-xs text-slate-400">Support</div>
-               </div>
-            </div>
          </div>
       </div>
 
@@ -47,10 +37,10 @@ export default function LoginPage() {
         <div className="w-full max-w-md space-y-8">
            <div className="text-center lg:text-left">
               <Link href="/" className="inline-block mb-8 text-2xl font-black bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                AGENCE.
+                Communauté FASO Scholars.
               </Link>
-              <h1 className="text-3xl font-bold text-slate-900">Bon retour 👋</h1>
-              <p className="text-slate-500 mt-2">Connectez-vous pour suivre votre dossier.</p>
+              <h1 className="text-3xl font-bold text-slate-900">Welcome!</h1>
+              <p className="text-slate-500 mt-2">Connectez-vous.</p>
            </div>
 
           <form action={formAction} className="space-y-6">
