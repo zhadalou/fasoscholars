@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Agence Études Chine | Votre Avenir Commence Ici 🚀",
-  description: "La plateforme n°1 pour les étudiants burkinabés souhaitant étudier en Chine. Admissions, Visa, Accompagnement.",
+  title: "FASO Scholars",
+  description: "Promotion des STIM(Science, Technologie Ingénierie et Mathématiques) et de l'excellence académique",
 };
 
 export default function RootLayout({
